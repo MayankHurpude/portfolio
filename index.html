@@ -415,116 +415,144 @@
       <!-- Touch-Scrollable Conveyor Belt Surface -->
       <div id="conveyorViewport" class="conveyor-belt-surface conveyor-scroll-viewport py-10">
         <!--
-          Set your 2 JPG files per card:
-          data-assembled="assets/images/engine-assembled.jpg"
-          data-exploded="assets/images/engine-exploded.jpg"
+          Place your 2 JPG files per card inside assets/images/ in your GitHub repo:
+          - fuel injector assembled.jpg / fuel injector exploded.jpg
+          - tail stock assembled.jpg / tail stock exploded.jpg
+          - drill jig assembled.jpg / drill jig exploded.jpg
+          - gland stuff box coupling assembled.jpg / gland stuff box coupling exploded.jpg
+          - two strock engine assembled.jpg / two strock engine exploded.jpg
         -->
         <div id="conveyorTrack" class="flex gap-7 px-8 sm:px-20 w-max will-change-transform">
 
-          <!-- CARD 1: ENGINE.ASM (2 JPGs: Assembled + Exploded) -->
+          <!-- CARD 1: fuel injector -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl">
             <div class="relative h-44 bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
               <img
-                src="assets/images/engine-assembled.jpg"
-                alt="ENGINE.ASM Assembled View"
+                src="assets/images/fuel%20injector%20assembled.jpg"
+                alt="fuel injector assembled.jpg"
                 class="cad-swap-layer cad-swap-assembled"
                 onerror="this.style.opacity='0'"
               />
               <img
-                src="assets/images/engine-exploded.jpg"
-                alt="ENGINE.ASM Exploded View"
+                src="assets/images/fuel%20injector%20exploded.jpg"
+                alt="fuel injector exploded.jpg"
                 class="cad-swap-layer cad-swap-exploded"
                 onerror="this.style.opacity='0'"
               />
               <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-blueprint pointer-events-none">
-                <circle cx="100" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/>
-                <circle cx="100" cy="60" r="13" fill="#162d50" stroke="#f59e0b" stroke-width="2"/>
-                <line x1="56" y1="60" x2="144" y2="60" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <rect x="44" y="42" width="112" height="36" rx="6" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <line x1="156" y1="60" x2="180" y2="60" stroke="#f59e0b" stroke-width="3"/>
+                <circle cx="72" cy="60" r="8" fill="#162d50" stroke="#f59e0b" stroke-width="1.8"/>
               </svg>
             </div>
             <div class="p-4">
-              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">ENGINE.ASM</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Creo engine assembly with hover cross-fade to exploded view.</p>
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">fuel injector</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A fuel injector is a precision-engineered automotive component designed to deliver the correct quantity of fuel into the engine.</p>
             </div>
           </div>
 
-          <!-- CARD 2: ASM0001.ASM (2 JPGs: Assembled + Exploded) -->
+          <!-- CARD 2: tail stock -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl">
             <div class="relative h-44 bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
               <img
-                src="assets/images/asm0001-assembled.jpg"
-                alt="ASM0001.ASM Assembled View"
+                src="assets/images/tail%20stock%20assembled.jpg"
+                alt="tail stock assembled.jpg"
                 class="cad-swap-layer cad-swap-assembled"
                 onerror="this.style.opacity='0'"
               />
               <img
-                src="assets/images/asm0001-exploded.jpg"
-                alt="ASM0001.ASM Exploded View"
+                src="assets/images/tail%20stock%20exploded.jpg"
+                alt="tail stock exploded.jpg"
                 class="cad-swap-layer cad-swap-exploded"
                 onerror="this.style.opacity='0'"
               />
               <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-amber pointer-events-none">
-                <rect x="46" y="34" width="108" height="52" rx="6" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
-                <circle cx="78" cy="60" r="12" fill="#162d50" stroke="#38bdf8" stroke-width="2"/>
-                <circle cx="122" cy="60" r="12" fill="#162d50" stroke="#38bdf8" stroke-width="2"/>
+                <path d="M44 92 L58 34 L126 34 L152 60 L152 92 Z" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <circle cx="96" cy="58" r="10" fill="#162d50" stroke="#38bdf8" stroke-width="2"/>
               </svg>
             </div>
             <div class="p-4">
-              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">ASM0001.ASM</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Crankcase, shaft, and piston sub-assembly exploded render.</p>
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">tail stock</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A lathe machine component used to support workpieces and hold drilling tools.</p>
             </div>
           </div>
 
-          <!-- CARD 3: CYLINDER BOLCK.PRT (2 JPGs: Assembled + Exploded) -->
+          <!-- CARD 3: drill jig -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl">
             <div class="relative h-44 bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
               <img
-                src="assets/images/cylinder-assembled.jpg"
-                alt="CYLINDER BOLCK.PRT Assembled View"
+                src="assets/images/drill%20jig%20assembled.jpg"
+                alt="drill jig assembled.jpg"
                 class="cad-swap-layer cad-swap-assembled"
                 onerror="this.style.opacity='0'"
               />
               <img
-                src="assets/images/cylinder-exploded.jpg"
-                alt="CYLINDER BOLCK.PRT Exploded View"
+                src="assets/images/drill%20jig%20exploded.jpg"
+                alt="drill jig exploded.jpg"
                 class="cad-swap-layer cad-swap-exploded"
                 onerror="this.style.opacity='0'"
               />
               <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-blueprint pointer-events-none">
-                <rect x="52" y="28" width="96" height="64" rx="5" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
-                <circle cx="80" cy="60" r="14" fill="#162d50" stroke="#f59e0b" stroke-width="1.8"/>
-                <circle cx="120" cy="60" r="14" fill="#162d50" stroke="#f59e0b" stroke-width="1.8"/>
+                <rect x="46" y="34" width="108" height="56" rx="4" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <circle cx="78" cy="62" r="9" fill="#162d50" stroke="#f59e0b" stroke-width="2"/>
+                <circle cx="122" cy="62" r="9" fill="#162d50" stroke="#f59e0b" stroke-width="2"/>
               </svg>
             </div>
             <div class="p-4">
-              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">CYLINDER BOLCK.PRT</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cylinder block feature geometry and bore layout.</p>
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">drill jig</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A precision tool used to guide drills and ensure accurate hole positioning.</p>
             </div>
           </div>
 
-          <!-- CARD 4: CRANK SHAFT SUB-ASSY (2 JPGs: Assembled + Exploded) -->
+          <!-- CARD 4: gland stuff box coupling -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl">
             <div class="relative h-44 bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
               <img
-                src="assets/images/crankshaft-assembled.jpg"
-                alt="CRANK SHAFT Assembled View"
+                src="assets/images/gland%20stuff%20box%20coupling%20assembled.jpg"
+                alt="gland stuff box coupling assembled.jpg"
                 class="cad-swap-layer cad-swap-assembled"
                 onerror="this.style.opacity='0'"
               />
               <img
-                src="assets/images/crankshaft-exploded.jpg"
-                alt="CRANK SHAFT Exploded View"
+                src="assets/images/gland%20stuff%20box%20coupling%20exploded.jpg"
+                alt="gland stuff box coupling exploded.jpg"
                 class="cad-swap-layer cad-swap-exploded"
                 onerror="this.style.opacity='0'"
               />
               <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-amber pointer-events-none">
-                <path d="M36 60 H72 V36 H128 V84 H164" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-                <circle cx="100" cy="60" r="10" fill="#162d50" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="34" y="48" width="132" height="24" rx="3" fill="#0d1f3a" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="74" y="34" width="52" height="52" rx="4" fill="#162d50" stroke="currentColor" stroke-width="2"/>
               </svg>
             </div>
             <div class="p-4">
-              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">CRANK SHAFT.PRT</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Journals, bushings, and packing rings in exploded view.</p>
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">gland stuff box coupling</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Connects rotating shafts while preventing fluid leakage through the gland stuffing box assembly.</p>
+            </div>
+          </div>
+
+          <!-- CARD 5: two strock engine -->
+          <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl">
+            <div class="relative h-44 bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
+              <img
+                src="assets/images/two%20strock%20engine%20assembled.jpg"
+                alt="two strock engine assembled.jpg"
+                class="cad-swap-layer cad-swap-assembled"
+                onerror="this.style.opacity='0'"
+              />
+              <img
+                src="assets/images/two%20strock%20engine%20exploded.jpg"
+                alt="two strock engine exploded.jpg"
+                class="cad-swap-layer cad-swap-exploded"
+                onerror="this.style.opacity='0'"
+              />
+              <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-blueprint pointer-events-none">
+                <rect x="64" y="24" width="72" height="44" rx="4" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <circle cx="100" cy="84" r="18" fill="#162d50" stroke="#f59e0b" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="p-4">
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">two strock engine</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A two-stroke engine is an internal combustion engine that completes one power cycle in two piston strokes</p>
             </div>
           </div>
 
