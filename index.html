@@ -1,948 +1,928 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayank Hurpude | CAD Design & Manufacturing Portfolio</title>
+  <title>Mayank Hurpude | CAD Design, Manufacturing &amp; Quality Operations</title>
+
+  <!-- Tailwind CSS CDN (No build step required for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Share Tech Mono for blueprint feel -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            steel: {
+              950: '#071120',
+              900: '#0a192f',
+              800: '#0d1f3a',
+              700: '#162d50',
+            },
+            blueprint: '#38bdf8',
+            royal: '#0284c7',
+            amber: '#f59e0b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Share Tech Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    /* =========================
-       THEME VARIABLES
-    ========================= */
-    :root {
-      --bg-primary: #0b1623;
-      --bg-secondary: #102033;
-      --bg-card: #132840;
-      --grid-color: rgba(56, 189, 248, 0.08);
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-alt: #f59e0b;
-      --border: rgba(56, 189, 248, 0.25);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-      --conveyor-belt: #1e293b;
-      --conveyor-stripe: #334155;
+    /* ============================================================
+       CUSTOM SPANNER / WRENCH MOUSE CURSOR (DARK & LIGHT MODES)
+       ============================================================ */
+    html.dark body {
+      background-color: #0a192f;
+      color: #e2e8f0;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' fill='%230a192f'/%3E%3C/svg%3E") 4 4, crosshair;
     }
 
-    [data-theme="light"] {
-      --bg-primary: #f4f7fb;
-      --bg-secondary: #e8eff8;
-      --bg-card: #ffffff;
-      --grid-color: rgba(2, 132, 199, 0.1);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent: #0284c7;
-      --accent-alt: #d97706;
-      --border: rgba(2, 132, 199, 0.3);
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-      --conveyor-belt: #cbd5e1;
-      --conveyor-stripe: #94a3b8;
-    }
-
-    /* =========================
-       SPANNER MOUSE CURSOR
-    ========================= */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M25.5 6.5a5.5 5.5 0 0 0-7.2 7.2L6.8 25.2a2.5 2.5 0 0 0 3.5 3.5l11.5-11.5a5.5 5.5 0 0 0 7.2-7.2l-3.1 3.1-2.8-2.8 3.1-3.1a5.4 5.4 0 0 0-.7-.7z' fill='%23f59e0b' stroke='%230f172a' stroke-width='1.5'/></svg>") 4 4, auto;
-    }
-
-    a, button, .card, .theme-btn {
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M25.5 6.5a5.5 5.5 0 0 0-7.2 7.2L6.8 25.2a2.5 2.5 0 0 0 3.5 3.5l11.5-11.5a5.5 5.5 0 0 0 7.2-7.2l-3.1 3.1-2.8-2.8 3.1-3.1a5.4 5.4 0 0 0-.7-.7z' fill='%2338bdf8' stroke='%230f172a' stroke-width='1.5'/></svg>") 4 4, pointer;
-    }
-
-    html {
-      scroll-behavior: smooth;
+    html:not(.dark) body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' fill='%23ffffff'/%3E%3C/svg%3E") 4 4, crosshair;
     }
 
     body {
-      font-family: 'Chakra Petch', sans-serif;
-      background-color: var(--bg-primary);
-      background-image:
-        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-      background-size: 32px 32px;
-      color: var(--text-main);
-      line-height: 1.6;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
+    /* Slightly angled, safety-amber spanner cursor on clickable items */
+    a, button, [role="button"], .cursor-wrench {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(-25 12 12)'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' fill='%230d1f3a'/%3E%3C/g%3E%3C/svg%3E") 6 6, pointer;
     }
 
-    /* =========================
-       NAVBAR
-    ========================= */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    html:not(.dark) a,
+    html:not(.dark) button,
+    html:not(.dark) [role="button"],
+    html:not(.dark) .cursor-wrench {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(-25 12 12)'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E") 6 6, pointer;
     }
 
-    nav {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+    /* ============================================================
+       BLUEPRINT GRID BACKGROUND (DARK & LIGHT DRAFTING PAPER)
+       ============================================================ */
+    html.dark .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
     }
 
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--accent);
-      text-decoration: none;
+    html:not(.dark) .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(2, 132, 199, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 1.4rem;
-      align-items: center;
-      flex-wrap: wrap;
+    /* ============================================================
+       CONVEYOR BELT STYLING
+       ============================================================ */
+    html.dark .conveyor-belt-surface {
+      background: repeating-linear-gradient(90deg, #132540 0px, #132540 28px, #0a172b 28px, #0a172b 32px);
+      border-top: 3px solid #334155;
+      border-bottom: 3px solid #334155;
+      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.6), inset 0 -12px 24px rgba(0, 0, 0, 0.6);
     }
 
-    .nav-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition: color 0.2s;
+    html:not(.dark) .conveyor-belt-surface {
+      background: repeating-linear-gradient(90deg, #e2e8f0 0px, #e2e8f0 28px, #cbd5e1 28px, #cbd5e1 32px);
+      border-top: 3px solid #64748b;
+      border-bottom: 3px solid #64748b;
+      box-shadow: inset 0 8px 18px rgba(15, 23, 42, 0.15), inset 0 -8px 18px rgba(15, 23, 42, 0.15);
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
+    .conveyor-rail {
+      background: repeating-linear-gradient(-45deg, #f59e0b, #f59e0b 14px, #1e293b 14px, #1e293b 28px);
     }
 
-    .theme-btn {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-      transition: 0.2s;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* =========================
-       HERO SECTION
-    ========================= */
-    .hero {
-      min-height: 100vh;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 6.5rem 1.5rem 3rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.5rem;
-      align-items: center;
-      position: relative;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      padding: 0.3rem 0.75rem;
-      border: 1px solid var(--accent-alt);
-      color: var(--accent-alt);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 1px;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      line-height: 1.08;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 600px;
-      margin-bottom: 1.75rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.75rem 1.4rem;
-      border-radius: 6px;
-      font-weight: 700;
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-size: 0.9rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1623;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      background: var(--bg-card);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    /* Interactive Mechanical Blueprint Visual */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 360px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-svg {
-      width: 100%;
-      height: 100%;
-      max-width: 440px;
-    }
-
-    .gear-spin {
-      transform-origin: center;
-      transition: transform 0.15s ease-out;
-    }
-
-    @keyframes spinCW {
+    @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-
-    @keyframes spinCCW {
+    @keyframes spinReverse {
       from { transform: rotate(360deg); }
       to { transform: rotate(0deg); }
     }
+    .spin-slow { animation: spinSlow 24s linear infinite; }
+    .spin-reverse { animation: spinReverse 18s linear infinite; }
 
-    .auto-spin-cw {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spinCW 18s linear infinite;
-    }
+    /* Glowing accents */
+    .glow-cyan { box-shadow: 0 0 22px rgba(56, 189, 248, 0.18); }
+    .glow-amber { box-shadow: 0 0 20px rgba(245, 158, 11, 0.22); }
 
-    .auto-spin-ccw {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spinCCW 12s linear infinite;
-    }
-
-    /* =========================
-       SECTIONS
-    ========================= */
-    section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 0.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 28px;
-      height: 4px;
-      background: var(--accent-alt);
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      margin-bottom: 2.2rem;
-    }
-
-    /* =========================
-       PORTFOLIO CONVEYOR BELT
-    ========================= */
-    #portfolio {
-      max-width: 100%;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    .portfolio-header {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .conveyor-wrapper {
-      position: relative;
-      overflow: hidden;
-      padding: 2rem 0 2.6rem;
-      background: var(--bg-secondary);
-      border-top: 2px solid var(--border);
-      border-bottom: 2px solid var(--border);
-    }
-
-    .conveyor-track {
-      display: flex;
-      gap: 1.75rem;
-      width: max-content;
-      padding: 0 4rem;
-      will-change: transform;
-      transition: transform 0.08s linear;
-    }
-
-    .belt-surface {
-      height: 22px;
-      margin-top: 1.2rem;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--conveyor-belt),
-        var(--conveyor-belt) 14px,
-        var(--conveyor-stripe) 14px,
-        var(--conveyor-stripe) 28px
-      );
-      border-top: 2px solid var(--accent-alt);
-      border-bottom: 2px solid var(--accent-alt);
-    }
-
-    .card {
-      width: 310px;
-      flex-shrink: 0;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s, border-color 0.25s;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent-alt);
-    }
-
-    .card-thumb {
-      height: 175px;
-      background: var(--bg-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .file-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--accent-alt);
-      color: #0b1623;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-    }
-
-    .card-body {
-      padding: 1.1rem;
-    }
-
-    .card-body h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .card-body p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* =========================
-       GRID CARDS (EXP, EDU, SKILLS)
-    ========================= */
-    .timeline {
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .info-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-    }
-
-    .info-card .meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .info-card h3 {
-      font-size: 1.2rem;
-    }
-
-    .info-card .date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--accent-alt);
-    }
-
-    .info-card .company {
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    .info-card ul {
-      padding-left: 1.2rem;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .info-card li {
-      margin-bottom: 0.35rem;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-    }
-
-    .skill-box h3 {
-      font-size: 1.05rem;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
-    }
-
-    .skill-box p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* =========================
-       FOOTER (BLUEPRINT TITLE BLOCK)
-    ========================= */
-    footer {
-      background: var(--bg-secondary);
-      border-top: 2px solid var(--border);
-      padding: 2.5rem 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .title-block {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      border: 2px solid var(--border);
-      background: var(--bg-card);
-    }
-
-    .tb-cell {
-      padding: 1rem 1.2rem;
-      border: 1px solid var(--border);
-    }
-
-    .tb-label {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent-alt);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 0.25rem;
-    }
-
-    .tb-val, .tb-val a {
-      color: var(--text-main);
-      font-weight: 600;
-      text-decoration: none;
-      word-break: break-word;
-    }
-
-    .tb-val a:hover {
-      color: var(--accent);
-    }
-
-    /* =========================
-       LIGHTBOX MODAL
-    ========================= */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 10, 18, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 1.5rem;
-    }
-
-    .modal.active {
-      display: flex;
-    }
-
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      max-width: 820px;
-      width: 100%;
-      padding: 1.5rem;
-      position: relative;
-      text-align: center;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      background: none;
-      border: none;
-      color: var(--accent-alt);
-      font-size: 1.6rem;
-      font-weight: 700;
-    }
-
-    .modal-preview {
-      margin-top: 1rem;
-      max-height: 65vh;
-      width: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: left;
-      }
-      .nav-links {
-        gap: 0.9rem;
-      }
-    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    html.dark ::-webkit-scrollbar-track { background: #071120; }
+    html.dark ::-webkit-scrollbar-thumb { background: #162d50; border-radius: 4px; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
   </style>
-</head>
-<body>
 
-  <!-- NAVIGATION -->
-  <header>
-    <nav>
-      <a href="#home" class="brand mono">MH // CAD</a>
-      <div class="nav-links">
-        <a href="#portfolio">Portfolio</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">☀ Light</button>
+  <!-- Initialize theme immediately to prevent flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('mh-theme');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="blueprint-grid antialiased selection:bg-blueprint/30 selection:text-white">
+
+  <!-- ============================================================
+       1. NAVIGATION BAR + DARK / LIGHT THEME TOGGLE
+       ============================================================ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/90 dark:bg-steel-900/90 backdrop-blur-md border-b border-royal/20 dark:border-blueprint/20 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Monogram / Logo -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-steel-800 border border-royal/40 dark:border-blueprint/50 flex items-center justify-center relative overflow-hidden group-hover:border-amber transition-colors">
+          <svg class="w-6 h-6 text-royal dark:text-blueprint group-hover:text-amber transition-colors spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 dark:text-white tracking-wide text-sm sm:text-base">MAYANK HURPUDE</div>
+          <div class="font-mono text-[10px] text-royal dark:text-blueprint tracking-widest uppercase">CAD &amp; Mfg. Eng.</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#home" class="hover:text-royal dark:hover:text-blueprint transition-colors">Home</a>
+        <a href="#portfolio" class="hover:text-amber transition-colors">Portfolio</a>
+        <a href="#experience" class="hover:text-royal dark:hover:text-blueprint transition-colors">Experience</a>
+        <a href="#education" class="hover:text-royal dark:hover:text-blueprint transition-colors">Education</a>
+        <a href="#skills" class="hover:text-royal dark:hover:text-blueprint transition-colors">Skills</a>
+        <a href="#contact" class="px-4 py-1.5 rounded-lg bg-amber/15 text-amber-700 dark:text-amber border border-amber/50 hover:bg-amber hover:text-steel-950 font-semibold transition-all">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle Dark or Light Mode"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-royal/30 dark:border-blueprint/40 bg-slate-100 dark:bg-steel-800 text-slate-800 dark:text-blueprint hover:border-amber transition-all font-mono text-xs font-semibold">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="themeLabel" class="hidden sm:inline">Light</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu"
+          class="md:hidden p-2 rounded-lg border border-royal/30 dark:border-blueprint/30 text-royal dark:text-blueprint hover:bg-royal/10 dark:hover:bg-blueprint/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
-    </nav>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-steel-900 border-t border-royal/20 dark:border-blueprint/20 px-4 py-3 space-y-2 text-sm">
+      <a href="#home" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-royal dark:hover:text-blueprint">Home</a>
+      <a href="#portfolio" class="block py-2 text-amber-600 dark:text-amber font-semibold">Portfolio</a>
+      <a href="#experience" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-royal dark:hover:text-blueprint">Experience</a>
+      <a href="#education" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-royal dark:hover:text-blueprint">Education</a>
+      <a href="#skills" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-royal dark:hover:text-blueprint">Skills</a>
+      <a href="#contact" class="block py-2 text-amber-600 dark:text-amber font-semibold">Contact</a>
+    </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section id="home" class="hero">
-    <div>
-      <span class="hero-tag">Automobile Engineering • CAD & CNC Operations</span>
-      <h1>Mayank <span>Hurpude</span></h1>
-      <p>
-        Diploma holder in Automobile Engineering with hands-on manufacturing experience at Cummins Turbo Technologies and John Deere. Skilled in HMC/VMC CNC setup, AutoCAD, Creo PTC, SolidWorks, GD&T, and precision quality inspection.
-      </p>
-      <div class="btn-group">
-        <a href="#portfolio" class="btn btn-primary">Explore CAD Portfolio</a>
-        <a href="https://www.linkedin.com/in/mayank-hurpude-1a6a78220/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile</a>
-      </div>
+  <!-- ============================================================
+       2. INTERACTIVE HERO SECTION
+       ============================================================ -->
+  <section id="home" class="relative min-h-screen pt-24 pb-16 flex items-center overflow-hidden">
+    <!-- Mouse-tracking blueprint crosshairs -->
+    <div id="crosshairX" class="pointer-events-none fixed left-0 right-0 h-px bg-royal/20 dark:bg-blueprint/20 z-10 hidden lg:block"></div>
+    <div id="crosshairY" class="pointer-events-none fixed top-0 bottom-0 w-px bg-royal/20 dark:bg-blueprint/20 z-10 hidden lg:block"></div>
+    <div id="coordReadout" class="pointer-events-none fixed bottom-4 left-4 z-40 hidden lg:flex items-center gap-2 px-3 py-1 rounded bg-white/90 dark:bg-steel-950/90 border border-royal/30 dark:border-blueprint/30 font-mono text-[11px] text-royal dark:text-blueprint shadow">
+      <span>CAD_ORIGIN:</span>
+      <span id="coordText">X: 0 | Y: 0</span>
     </div>
 
-    <!-- Interactive Mechanical Blueprint Graphic -->
-    <div class="hero-visual" id="heroVisual">
-      <svg class="hero-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Blueprint crosshairs -->
-        <line x1="20" y1="170" x2="400" y2="170" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="6 6"/>
-        <line x1="210" y1="20" x2="210" y2="320" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="6 6"/>
-
-        <!-- Large Gear -->
-        <g class="auto-spin-cw" stroke="#38bdf8" stroke-width="2.5">
-          <circle cx="145" cy="175" r="56" fill="none"/>
-          <circle cx="145" cy="175" r="22" fill="none"/>
-          <path d="M145 104V119M145 231V246M74 175H89M201 175H216M95 125L106 136M184 214L195 225M195 125L184 136M106 214L95 225"/>
-        </g>
-
-        <!-- Small Interlocking Gear -->
-        <g class="auto-spin-ccw" stroke="#f59e0b" stroke-width="2.5">
-          <circle cx="242" cy="128" r="34" fill="none"/>
-          <circle cx="242" cy="128" r="12" fill="none"/>
-          <path d="M242 82V94M242 162V174M196 128H208M276 128H288M210 96L218 104M266 152L274 160M274 96L266 104M218 152L210 160"/>
-        </g>
-
-        <!-- Robotic Arm Wireframe -->
-        <g id="robotArm" class="gear-spin" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round">
-          <rect x="275" y="255" width="90" height="22" rx="4" fill="rgba(56,189,248,0.12)"/>
-          <line x1="320" y1="255" x2="290" y2="195"/>
-          <line x1="290" y1="195" x2="345" y2="140"/>
-          <circle cx="320" cy="255" r="7" fill="#f59e0b"/>
-          <circle cx="290" cy="195" r="7" fill="#f59e0b"/>
-          <circle cx="345" cy="140" r="6" fill="#38bdf8"/>
-          <path d="M345 140L365 128M345 140L365 150"/>
-        </g>
-
-        <!-- Blueprint Dimension Annotation -->
-        <text x="26" y="38" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="11">DWG NO: MH-CAD-2026</text>
-        <text x="26" y="316" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">SCALE 1:2 | TOL ±0.05mm</text>
+    <!-- Interactive Background Gears SVG -->
+    <div class="pointer-events-none absolute -right-24 -top-16 opacity-15 dark:opacity-20">
+      <svg id="heroGear1" class="w-96 h-96 text-royal dark:text-blueprint transition-transform duration-75" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="50" cy="50" r="18" stroke-dasharray="4 2" />
+        <circle cx="50" cy="50" r="32" />
+        <path d="M50 8 L54 16 L46 16 Z M50 92 L54 84 L46 84 Z M8 50 L16 54 L16 46 Z M92 50 L84 54 L84 46 Z M20 20 L27 24 L24 27 Z M80 80 L73 76 L76 73 Z M80 20 L76 27 L73 24 Z M20 80 L24 73 L27 76 Z" fill="currentColor" />
       </svg>
     </div>
-  </section>
 
-  <!-- PORTFOLIO CONVEYOR BELT -->
-  <section id="portfolio">
-    <div class="portfolio-header">
-      <h2 class="section-title">Portfolio</h2>
-      <p class="section-sub">Scroll down to move the conveyor belt right-to-left • Click any card to preview JPG, PDF, or Video</p>
+    <div class="pointer-events-none absolute left-4 bottom-8 opacity-15">
+      <svg id="heroGear2" class="w-64 h-64 text-amber transition-transform duration-75" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="50" cy="50" r="14" />
+        <circle cx="50" cy="50" r="28" stroke-dasharray="6 3" />
+        <circle cx="50" cy="50" r="38" />
+        <path d="M50 4 v8 M50 88 v8 M4 50 h8 M88 50 h8 M17 17 l6 6 M77 77 l6 6 M83 17 l-6 6 M23 77 l-6 6" stroke-width="4" />
+      </svg>
     </div>
 
-    <div class="conveyor-wrapper">
-      <div class="conveyor-track" id="conveyorTrack">
-        <!-- Card 1 (JPG) -->
-        <div class="card" data-type="jpg" data-title="3D Piston & Connecting Rod Assembly" data-src="assets/images/cad-piston.jpg">
-          <div class="card-thumb">
-            <span class="file-badge">JPG</span>
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
-            </svg>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-steel-800/90 border border-royal/30 dark:border-blueprint/30 text-xs font-mono text-royal dark:text-blueprint shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
+            DWG NO. MH-2026-IND // IATF 16949 AWARE
           </div>
-          <div class="card-body">
-            <h3>Piston Assembly (SolidWorks)</h3>
-            <p>Replace <code>assets/images/cad-piston.jpg</code> with your rendered CAD image.</p>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight">
+            Mayank <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal to-blueprint">Hurpude</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-mono text-amber-600 dark:text-amber">
+            Diploma in Automobile Engineering | CAD Design, Manufacturing &amp; Quality Operations
+          </p>
+
+          <p class="text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            Hands-on experience at <strong class="text-slate-900 dark:text-white">Cummins Turbo Technologies</strong> and <strong class="text-slate-900 dark:text-white">John Deere</strong>, specializing in CAD (<span class="text-royal dark:text-blueprint font-medium">AutoCAD, Creo PTC, SolidWorks</span>), HMC/VMC CNC operations, GD&amp;T, and precision in-process quality inspection.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#portfolio" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber text-steel-950 font-bold hover:bg-amber/90 transition-all glow-amber">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+              Explore Portfolio
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-steel-800 border border-royal/40 dark:border-blueprint/50 text-royal dark:text-blueprint font-semibold hover:bg-royal/10 dark:hover:bg-blueprint/10 transition-all glow-cyan">
+              Contact / Blueprint Block
+            </a>
+          </div>
+
+          <!-- Quick Spec Bar -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-royal/15 dark:border-blueprint/15 max-w-lg">
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-bold text-slate-900 dark:text-white">HMC / VMC</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">CNC Setup &amp; Offsets</div>
+            </div>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-bold text-royal dark:text-blueprint">3D CAD</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">AutoCAD &bull; Creo &bull; SW</div>
+            </div>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-bold text-amber-600 dark:text-amber">QC &amp; GD&amp;T</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Vernier &bull; Micrometer</div>
+            </div>
           </div>
         </div>
 
-        <!-- Card 2 (PDF) -->
-        <div class="card" data-type="pdf" data-title="HMC/VMC Fixture GD&T Blueprint" data-src="assets/docs/fixture-blueprint.pdf">
-          <div class="card-thumb">
-            <span class="file-badge">PDF</span>
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h3>GD&T Machining Drawing</h3>
-            <p>Replace <code>assets/docs/fixture-blueprint.pdf</code> with your engineering drawing PDF.</p>
-          </div>
-        </div>
+        <!-- Right Hero Visual: Robotic Arm, Interlocking Gears & Vernier Caliper Blueprint Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-white/90 dark:bg-steel-800/80 border border-royal/30 dark:border-blueprint/30 p-5 sm:p-6 glow-cyan shadow-xl">
+            <div class="flex items-center justify-between text-[11px] font-mono text-royal dark:text-blueprint/80 mb-3 border-b border-royal/20 dark:border-blueprint/20 pb-2">
+              <span>FIG 1.0 — ARM, GEARS &amp; CALIPER</span>
+              <span class="text-amber-600 dark:text-amber">LIVE</span>
+            </div>
 
-        <!-- Card 3 (VIDEO) -->
-        <div class="card" data-type="video" data-title="Gear Train Motion Simulation" data-src="assets/videos/gear-sim.mp4">
-          <div class="card-thumb">
-            <span class="file-badge">VIDEO</span>
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5">
-              <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h3>Gear Train Simulation (Creo)</h3>
-            <p>Replace <code>assets/videos/gear-sim.mp4</code> with your CAD animation video.</p>
-          </div>
-        </div>
+            <svg id="robotArmSvg" viewBox="0 0 400 320" class="w-full h-auto rounded-lg bg-slate-50 dark:bg-steel-950/90 border border-slate-200 dark:border-steel-700">
+              <defs>
+                <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(2,132,199,0.12)" stroke-width="0.6"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="320" fill="url(#smallGrid)" />
 
-        <!-- Card 4 (JPG) -->
-        <div class="card" data-type="jpg" data-title="Turbocharger Housing Model" data-src="assets/images/turbo-housing.jpg">
-          <div class="card-thumb">
-            <span class="file-badge">JPG</span>
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5">
-              <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h3>Turbocharger Housing (AutoCAD)</h3>
-            <p>Replace <code>assets/images/turbo-housing.jpg</code> with your CAD screenshot.</p>
-          </div>
-        </div>
+              <!-- Stylized Vernier Caliper Accent (Top Left) -->
+              <g transform="translate(18, 22)" opacity="0.85">
+                <line x1="0" y1="18" x2="150" y2="18" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="0" y1="18" x2="0" y2="34" stroke="#f59e0b" stroke-width="2.5"/>
+                <line x1="56" y1="18" x2="56" y2="34" stroke="#f59e0b" stroke-width="2.5"/>
+                <rect x="52" y="10" width="26" height="14" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="8" y="12" fill="#0284c7" font-family="Share Tech Mono, monospace" font-size="8">±0.02mm VERNIER</text>
+              </g>
 
-        <!-- Card 5 (JPG) -->
-        <div class="card" data-type="jpg" data-title="Sheet Metal Bracket Fabrication" data-src="assets/images/bracket.jpg">
-          <div class="card-thumb">
-            <span class="file-badge">JPG</span>
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5">
-              <path d="M4 20h16V4H4v16zm4-4h8V8H8v8z"/>
+              <!-- Base platform -->
+              <rect x="60" y="255" width="160" height="22" rx="4" fill="#162d50" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="40" y1="277" x2="240" y2="277" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+
+              <!-- Interlocking Gear A (Interactive) -->
+              <g id="cardGearA" transform="translate(305, 110)">
+                <circle r="38" fill="#0a192f" stroke="#38bdf8" stroke-width="2"/>
+                <circle r="28" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 3"/>
+                <circle r="10" fill="#162d50" stroke="#f59e0b" stroke-width="2"/>
+                <path d="M0 -44 V-34 M0 34 V44 M-44 0 H-34 M34 0 H44 M-31 -31 L-24 -24 M24 24 L31 31 M31 -31 L24 -24 M-24 24 L-31 31" stroke="#38bdf8" stroke-width="6" stroke-linecap="square"/>
+              </g>
+
+              <!-- Interlocking Gear B -->
+              <g id="cardGearB" transform="translate(330, 195)">
+                <circle r="24" fill="#0a192f" stroke="#f59e0b" stroke-width="2"/>
+                <circle r="7" fill="#162d50" stroke="#38bdf8" stroke-width="1.5"/>
+                <path d="M0 -30 V-22 M0 22 V30 M-30 0 H-22 M22 0 H30 M-21 -21 L-15 -15 M15 15 L21 21 M21 -21 L15 -15 M-15 15 L-21 21" stroke="#f59e0b" stroke-width="5"/>
+              </g>
+
+              <!-- Robotic Arm Assembly -->
+              <g stroke="#38bdf8" stroke-width="2" fill="#0d1f3a">
+                <rect x="108" y="220" width="64" height="35" rx="6"/>
+                <line x1="140" y1="225" x2="95" y2="125" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+                <line x1="140" y1="225" x2="95" y2="125" stroke="#0a192f" stroke-width="6" stroke-linecap="round"/>
+                <line x1="95" y1="125" x2="215" y2="85" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+                <line x1="215" y1="85" x2="245" y2="110" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                <path d="M240 105 L260 102 M242 115 L258 126" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle cx="140" cy="225" r="10" fill="#f59e0b" stroke="#0a192f" stroke-width="2"/>
+                <circle cx="95" cy="125" r="9" fill="#38bdf8" stroke="#0a192f" stroke-width="2"/>
+                <circle cx="215" cy="85" r="7" fill="#f59e0b" stroke="#0a192f" stroke-width="2"/>
+              </g>
+
+              <text x="16" y="304" fill="#64748b" font-family="Share Tech Mono, monospace" font-size="10">MOVE MOUSE TO ENGAGE GEARS &amp; CROSSHAIR</text>
             </svg>
-          </div>
-          <div class="card-body">
-            <h3>Sheet Metal Bracket</h3>
-            <p>Replace <code>assets/images/bracket.jpg</code> with your part render.</p>
           </div>
         </div>
       </div>
-      <div class="belt-surface"></div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <h2 class="section-title">Experience</h2>
-    <p class="section-sub">Manufacturing, CNC Machining & Quality Operations</p>
-    <div class="timeline">
-      <div class="info-card">
-        <div class="meta">
-          <h3>CNC (HMC-VMC) Technician</h3>
-          <span class="date">December 2025 – Present</span>
+  <!-- ============================================================
+       3. PORTFOLIO SECTION (CONVEYOR BELT MOVES RIGHT -> LEFT ON SCROLL)
+       ============================================================ -->
+  <section id="portfolio" class="relative py-20 overflow-hidden border-y border-royal/20 dark:border-blueprint/20 bg-slate-100/70 dark:bg-steel-950/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-amber-600 dark:text-amber tracking-widest uppercase mb-2">// CAD ASSEMBLY LINE — SCROLL TO MOVE BELT</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Portfolio</h2>
         </div>
-        <div class="company">Cummins Turbo Technologies, Dewas</div>
-        <ul>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md font-mono">
+          Scroll down to drive the conveyor belt right-to-left. Click any <span class="text-royal dark:text-blueprint font-semibold">JPG</span>, <span class="text-amber-600 dark:text-amber font-semibold">PDF</span>, or <span class="text-emerald-600 dark:text-emerald-400 font-semibold">VIDEO</span> card to preview.
+        </p>
+      </div>
+    </div>
+
+    <div class="relative w-full py-6">
+      <div class="conveyor-rail h-2.5 w-full opacity-85"></div>
+
+      <!-- Pulley Wheels -->
+      <div class="hidden sm:flex items-center justify-center w-14 h-14 rounded-full bg-white dark:bg-steel-800 border-4 border-amber absolute left-2 top-1/2 -translate-y-1/2 z-20 shadow-lg">
+        <div class="w-4 h-4 rounded-full bg-royal dark:bg-blueprint spin-reverse"></div>
+      </div>
+      <div class="hidden sm:flex items-center justify-center w-14 h-14 rounded-full bg-white dark:bg-steel-800 border-4 border-amber absolute right-2 top-1/2 -translate-y-1/2 z-20 shadow-lg">
+        <div class="w-4 h-4 rounded-full bg-royal dark:bg-blueprint spin-reverse"></div>
+      </div>
+
+      <!-- Belt Surface -->
+      <div class="conveyor-belt-surface py-10 overflow-hidden">
+        <!--
+          To add your real JPG, PDF, or Video files:
+          1. Upload them to your GitHub repo (e.g. assets/images/gearbox.jpg)
+          2. Add the path in data-src="assets/images/gearbox.jpg"
+        -->
+        <div id="conveyorTrack" class="flex gap-7 px-8 sm:px-20 w-max will-change-transform">
+
+          <!-- CARD 1: JPG - Gearbox Assembly -->
+          <button type="button"
+            class="portfolio-card group w-72 sm:w-80 shrink-0 text-left rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl"
+            data-type="jpg"
+            data-title="Gearbox Assembly JPG"
+            data-desc="Multi-stage planetary gearbox 3D assembly modeled in SolidWorks with gear meshing tolerances and bearing seats."
+            data-src="">
+            <div class="relative h-44 bg-slate-900 dark:bg-steel-950 flex items-center justify-center border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
+              <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-blueprint group-hover:scale-105 transition-transform">
+                <circle cx="100" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/>
+                <circle cx="100" cy="60" r="14" fill="#162d50" stroke="#f59e0b" stroke-width="2"/>
+                <circle cx="100" cy="28" r="10" fill="#0d1f3a" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="72" cy="76" r="10" fill="#0d1f3a" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="128" cy="76" r="10" fill="#0d1f3a" stroke="currentColor" stroke-width="1.8"/>
+                <text x="10" y="112" fill="#94a3b8" font-family="Share Tech Mono" font-size="9">RENDER: SOLIDWORKS_JPG</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-blueprint/20 border border-blueprint text-blueprint font-mono text-[11px] font-bold">JPG</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">Gearbox Assembly</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">3D CAD Render &bull; SolidWorks</p>
+            </div>
+          </button>
+
+          <!-- CARD 2: PDF - Engine Piston Drawing -->
+          <button type="button"
+            class="portfolio-card group w-72 sm:w-80 shrink-0 text-left rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl"
+            data-type="pdf"
+            data-title="Engine Piston Drawing PDF"
+            data-desc="Complete 2D manufacturing blueprint with section views, piston ring groove tolerances, GD&T symbols, and BOM."
+            data-src="">
+            <div class="relative h-44 bg-slate-900 dark:bg-steel-950 flex items-center justify-center border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
+              <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-amber group-hover:scale-105 transition-transform">
+                <rect x="65" y="24" width="70" height="62" rx="4" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <line x1="65" y1="36" x2="135" y2="36" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="65" y1="46" x2="135" y2="46" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="100" cy="68" r="10" fill="#162d50" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="10" y="112" fill="#94a3b8" font-family="Share Tech Mono" font-size="9">DRAWING: AUTOCAD_PDF</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-amber/20 border border-amber text-amber font-mono text-[11px] font-bold">PDF</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">Engine Piston Drawing</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">2D Blueprint &bull; GD&amp;T &amp; BOM</p>
+            </div>
+          </button>
+
+          <!-- CARD 3: VIDEO - CNC Machining Simulation -->
+          <button type="button"
+            class="portfolio-card group w-72 sm:w-80 shrink-0 text-left rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl"
+            data-type="video"
+            data-title="CNC Machining Simulation Video"
+            data-desc="HMC/VMC toolpath simulation demonstrating roughing, finishing passes, offsets, and cycle time optimization."
+            data-src="">
+            <div class="relative h-44 bg-slate-900 dark:bg-steel-950 flex items-center justify-center border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
+              <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-emerald-400 group-hover:scale-105 transition-transform">
+                <circle cx="100" cy="60" r="32" fill="#0d1f3a" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <polygon points="90,44 90,76 122,60" fill="currentColor" opacity="0.9"/>
+                <text x="10" y="112" fill="#94a3b8" font-family="Share Tech Mono" font-size="9">SIMULATION: HMC_VMC_MP4</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400 text-emerald-400 font-mono text-[11px] font-bold">VIDEO</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">CNC Machining Simulation</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">HMC/VMC Toolpath &bull; MP4</p>
+            </div>
+          </button>
+
+          <!-- CARD 4: JPG - Chassis Bracket CAD -->
+          <button type="button"
+            class="portfolio-card group w-72 sm:w-80 shrink-0 text-left rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl"
+            data-type="jpg"
+            data-title="Chassis Bracket CAD JPG"
+            data-desc="High-strength mounting bracket designed in Creo PTC with ribs, weight-reduction pockets, and bolt clearance holes."
+            data-src="">
+            <div class="relative h-44 bg-slate-900 dark:bg-steel-950 flex items-center justify-center border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
+              <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-blueprint group-hover:scale-105 transition-transform">
+                <path d="M40 85 L40 35 L90 35 L125 60 L160 60 L160 85 Z" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <circle cx="65" cy="60" r="8" fill="#162d50" stroke="#f59e0b" stroke-width="2"/>
+                <circle cx="140" cy="72" r="5" fill="#162d50" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="10" y="112" fill="#94a3b8" font-family="Share Tech Mono" font-size="9">RENDER: CREO_PTC_JPG</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-blueprint/20 border border-blueprint text-blueprint font-mono text-[11px] font-bold">JPG</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">Chassis Bracket CAD</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Structural Part &bull; Creo PTC</p>
+            </div>
+          </button>
+
+          <!-- CARD 5: PDF - Hydraulic Clamp 3D PDF -->
+          <button type="button"
+            class="portfolio-card group w-72 sm:w-80 shrink-0 text-left rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl"
+            data-type="pdf"
+            data-title="Hydraulic Clamp 3D PDF"
+            data-desc="Fixture and hydraulic clamp assembly documentation including clamping force notes, datum targets, and inspection specs."
+            data-src="">
+            <div class="relative h-44 bg-slate-900 dark:bg-steel-950 flex items-center justify-center border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
+              <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-amber group-hover:scale-105 transition-transform">
+                <rect x="30" y="34" width="90" height="50" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <rect x="120" y="48" width="52" height="22" fill="#162d50" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="30" y1="59" x2="172" y2="59" stroke="#38bdf8" stroke-width="1" stroke-dasharray="5 3"/>
+                <text x="10" y="112" fill="#94a3b8" font-family="Share Tech Mono" font-size="9">SPEC SHEET: 3D_PDF</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-amber/20 border border-amber text-amber font-mono text-[11px] font-bold">PDF</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">Hydraulic Clamp 3D</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Fixture Drawing &bull; PDF</p>
+            </div>
+          </button>
+
+          <!-- CARD 6: VIDEO - Robotic Arm Joint Video -->
+          <button type="button"
+            class="portfolio-card group w-72 sm:w-80 shrink-0 text-left rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber transition-all overflow-hidden shadow-xl"
+            data-type="video"
+            data-title="Robotic Arm Joint Video"
+            data-desc="Motion study of articulated robotic arm joint demonstrating angular limits, servo coupling, and clearance checks."
+            data-src="">
+            <div class="relative h-44 bg-slate-900 dark:bg-steel-950 flex items-center justify-center border-b border-royal/20 dark:border-blueprint/20 overflow-hidden">
+              <svg viewBox="0 0 200 120" class="w-full h-full p-4 text-emerald-400 group-hover:scale-105 transition-transform">
+                <line x1="55" y1="88" x2="100" y2="45" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                <line x1="100" y1="45" x2="150" y2="62" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="100" cy="45" r="8" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
+                <text x="10" y="112" fill="#94a3b8" font-family="Share Tech Mono" font-size="9">KINEMATICS: VIDEO_MP4</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400 text-emerald-400 font-mono text-[11px] font-bold">VIDEO</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-slate-900 dark:text-white font-bold text-base group-hover:text-amber transition-colors">Robotic Arm Joint</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Motion Study &bull; MP4</p>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="conveyor-rail h-2.5 w-full opacity-85"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. EXPERIENCE SECTION
+       ============================================================ -->
+  <section id="experience" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12">
+      <div class="font-mono text-xs text-royal dark:text-blueprint tracking-widest uppercase mb-2">// SEC 02 — PROFESSIONAL EXPERIENCE</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Experience</h2>
+    </div>
+
+    <div class="relative border-l-2 border-royal/30 dark:border-blueprint/30 pl-6 sm:pl-10 space-y-10">
+      <!-- Experience 1: Cummins Turbo Technologies -->
+      <div class="relative rounded-xl bg-white dark:bg-steel-800/75 border border-royal/25 dark:border-blueprint/25 p-6 shadow-sm hover:border-amber/70 transition-colors">
+        <span class="w-4 h-4 rounded-full bg-amber border-4 border-slate-50 dark:border-steel-900 absolute -left-[33px] sm:-left-[49px] top-7"></span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">CNC (HMC-VMC) Technician</h3>
+            <p class="text-amber-600 dark:text-amber font-mono text-sm">Cummins Turbo Technologies, Dewas</p>
+          </div>
+          <span class="inline-block w-fit px-3 py-1 rounded bg-slate-100 dark:bg-steel-950 border border-royal/30 dark:border-blueprint/30 font-mono text-xs text-royal dark:text-blueprint">
+            December 2025 – Present
+          </span>
+        </div>
+        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 text-sm space-y-2 leading-relaxed">
           <li>Operate and set up HMC and VMC machines, including tool setting, offsets, and job changeovers.</li>
           <li>Interpret engineering drawings and carry out precision machining operations.</li>
           <li>Perform in-process quality checks using measuring instruments such as vernier calipers and micrometers.</li>
-          <li>Troubleshoot minor machine and process issues while supporting production efficiency, accuracy, safety, and quality standards.</li>
+          <li>Troubleshoot minor machine and process issues while supporting production efficiency, accuracy, and adherence to safety and quality standards.</li>
         </ul>
       </div>
 
-      <div class="info-card">
-        <div class="meta">
-          <h3>Post-Paint Shop Department</h3>
-          <span class="date">July 2023 – July 2024</span>
+      <!-- Experience 2: John Deere -->
+      <div class="relative rounded-xl bg-white dark:bg-steel-800/60 border border-royal/25 dark:border-blueprint/25 p-6 shadow-sm hover:border-royal dark:hover:border-blueprint/60 transition-colors">
+        <span class="w-4 h-4 rounded-full bg-royal dark:bg-blueprint border-4 border-slate-50 dark:border-steel-900 absolute -left-[33px] sm:-left-[49px] top-7"></span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Post-Paint Shop Department</h3>
+            <p class="text-royal dark:text-blueprint font-mono text-sm">John Deere</p>
+          </div>
+          <span class="inline-block w-fit px-3 py-1 rounded bg-slate-100 dark:bg-steel-950 border border-royal/30 dark:border-blueprint/30 font-mono text-xs text-royal dark:text-blueprint">
+            July 2023 – July 2024
+          </span>
         </div>
-        <div class="company">John Deere</div>
-        <ul>
-          <li>Worked in a fast-paced manufacturing environment supporting smooth production flow.</li>
-          <li>Collaborated with team members to identify and resolve post-paint imperfections to maintain product quality.</li>
-          <li>Operated and maintained tools and equipment used in post-paint finishing processes.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <h2 class="section-title">Education</h2>
-    <p class="section-sub">Academic Background & Languages</p>
-    <div class="timeline">
-      <div class="info-card">
-        <div class="meta">
-          <h3>Diploma in Automobile Engineering</h3>
-          <span class="date">SGPA: 7.40 | CGPA: 7.64</span>
-        </div>
-        <div class="company">Shri Vaishnav Polytechnic College, Indore</div>
-      </div>
-
-      <div class="info-card">
-        <div class="meta">
-          <h3>10th Standard (MP Board)</h3>
-          <span class="date">First Division with Honours</span>
-        </div>
-        <div class="company">Smt. Banarasi Bai Parasram Puriya School</div>
-        <ul>
-          <li><strong>Languages Known:</strong> English, Hindi, Marathi</li>
+        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 text-sm space-y-2 leading-relaxed">
+          <li>Worked in a fast-paced manufacturing environment and supported efficient production flow.</li>
+          <li>Collaborated with team members to identify and address post-paint imperfections, supporting overall product quality.</li>
+          <li>Operated and maintained tools and equipment relevant to the post-paint finishing process.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2 class="section-title">Skills</h2>
-    <p class="section-sub">Technical, CAD Software & Quality Systems</p>
-    <div class="skills-grid">
-      <div class="skill-box">
-        <h3>CAD & Software</h3>
-        <p>AutoCAD, Creo PTC, SolidWorks, Adobe Software</p>
+  <!-- ============================================================
+       5. EDUCATION SECTION
+       ============================================================ -->
+  <section id="education" class="py-20 bg-slate-100/70 dark:bg-steel-950/50 border-y border-royal/15 dark:border-blueprint/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <div class="font-mono text-xs text-amber-600 dark:text-amber tracking-widest uppercase mb-2">// SEC 03 — ACADEMIC SPECIFICATIONS</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Education</h2>
       </div>
-      <div class="skill-box">
-        <h3>Manufacturing & CNC Operations</h3>
-        <p>HMC/VMC machine operation & setup, tool setting, offsets, job changeovers, precision machining.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Diploma -->
+        <div class="rounded-xl bg-white dark:bg-steel-800/80 border border-royal/30 dark:border-blueprint/30 p-6 relative overflow-hidden shadow-sm">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-royal/10 dark:bg-blueprint/15 text-royal dark:text-blueprint font-mono text-xs rounded-bl-lg border-b border-l border-royal/25 dark:border-blueprint/30">
+            DIPLOMA
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white pr-20">Diploma in Automobile Engineering</h3>
+          <p class="text-amber-600 dark:text-amber font-mono text-sm mt-1">Shri Vaishnav Polytechnic College, Indore</p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-steel-950 border border-royal/25 dark:border-blueprint/30 font-mono text-xs text-royal dark:text-blueprint">SGPA: 7.40</span>
+            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-steel-950 border border-royal/25 dark:border-blueprint/30 font-mono text-xs text-royal dark:text-blueprint">CGPA: 7.64</span>
+            <span class="px-2.5 py-1 rounded bg-amber/15 border border-amber/40 font-mono text-xs text-amber-700 dark:text-amber">First Division with Honours</span>
+          </div>
+        </div>
+
+        <!-- 10th Standard -->
+        <div class="rounded-xl bg-white dark:bg-steel-800/80 border border-royal/30 dark:border-blueprint/30 p-6 relative overflow-hidden shadow-sm">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-amber/15 text-amber-700 dark:text-amber font-mono text-xs rounded-bl-lg border-b border-l border-amber/30">
+            SCHOOL
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white pr-24">10th Standard (MP Board)</h3>
+          <p class="text-royal dark:text-blueprint font-mono text-sm mt-1">Smt. Banarasi Bai Parasram Puriya School</p>
+          <p class="text-slate-600 dark:text-slate-300 text-sm mt-4 leading-relaxed">
+            Strong foundation in mathematics, science, and technical fundamentals supporting diploma-level automobile and manufacturing engineering.
+          </p>
+        </div>
       </div>
-      <div class="skill-box">
-        <h3>Quality Control (QC)</h3>
-        <p>In-process inspection using vernier calipers and micrometers, defect identification, quality compliance.</p>
-      </div>
-      <div class="skill-box">
-        <h3>GD&T & Engineering Drawings</h3>
-        <p>Reading engineering drawings and interpreting geometric dimensioning and tolerancing symbols.</p>
-      </div>
-      <div class="skill-box">
-        <h3>5S & Workplace Organization</h3>
-        <p>Sort, Set in Order, Shine, Standardize, and Sustain for a clean, efficient shop floor.</p>
-      </div>
-      <div class="skill-box">
-        <h3>Process Flow, Control Plan & IATF 16949</h3>
-        <p>Manufacturing process sequences, control plans, inspection methods, traceability, and continual improvement.</p>
+
+      <!-- Languages Spoken Badge Row -->
+      <div class="mt-8 rounded-xl bg-white dark:bg-steel-800/60 border border-royal/25 dark:border-blueprint/25 p-5 flex flex-wrap items-center gap-4">
+        <span class="font-mono text-xs uppercase tracking-widest text-royal dark:text-blueprint">Languages Spoken:</span>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-steel-950 border border-royal/30 dark:border-blueprint/30 text-sm font-medium text-slate-800 dark:text-slate-200">English</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-steel-950 border border-royal/30 dark:border-blueprint/30 text-sm font-medium text-slate-800 dark:text-slate-200">Hindi</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-steel-950 border border-royal/30 dark:border-blueprint/30 text-sm font-medium text-slate-800 dark:text-slate-200">Marathi</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER TITLE BLOCK -->
-  <footer id="contact">
-    <div class="title-block">
-      <div class="tb-cell">
-        <span class="tb-label">Engineer / Designer</span>
-        <span class="tb-val">Mayank Hurpude</span>
+  <!-- ============================================================
+       6. SKILLS SECTION
+       ============================================================ -->
+  <section id="skills" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12">
+      <div class="font-mono text-xs text-royal dark:text-blueprint tracking-widest uppercase mb-2">// SEC 04 — TOOLING &amp; CAPABILITIES</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Skills</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- CAD & Software -->
+      <div class="rounded-xl bg-white dark:bg-steel-800/75 border border-royal/25 dark:border-blueprint/25 p-6 shadow-sm">
+        <h3 class="font-mono text-sm text-amber-600 dark:text-amber uppercase tracking-wider mb-3">CAD &amp; Software</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          AutoCAD, Creo PTC, SolidWorks, Adobe Software.
+        </p>
       </div>
-      <div class="tb-cell">
-        <span class="tb-label">Location</span>
-        <span class="tb-val">Indore, Madhya Pradesh</span>
+
+      <!-- Manufacturing & CNC Operations -->
+      <div class="rounded-xl bg-white dark:bg-steel-800/75 border border-royal/25 dark:border-blueprint/25 p-6 shadow-sm">
+        <h3 class="font-mono text-sm text-amber-600 dark:text-amber uppercase tracking-wider mb-3">Manufacturing &amp; CNC Operations</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          HMC/VMC machine operation &amp; setup, tool setting, offsets, job changeovers, precision machining, production process support.
+        </p>
       </div>
-      <div class="tb-cell">
-        <span class="tb-label">Phone</span>
-        <span class="tb-val"><a href="tel:+919179190797">+91 9179190797</a></span>
+
+      <!-- Quality Control (QC) -->
+      <div class="rounded-xl bg-white dark:bg-steel-800/75 border border-royal/25 dark:border-blueprint/25 p-6 shadow-sm">
+        <h3 class="font-mono text-sm text-amber-600 dark:text-amber uppercase tracking-wider mb-3">Quality Control (QC)</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          In-process inspection, vernier calipers, micrometers, defect identification, adherence to quality standards.
+        </p>
       </div>
-      <div class="tb-cell">
-        <span class="tb-label">Email</span>
-        <span class="tb-val"><a href="mailto:hurpudemayank@gmail.com">hurpudemayank@gmail.com</a></span>
+
+      <!-- GD&T & Engineering Drawings -->
+      <div class="rounded-xl bg-white dark:bg-steel-800/75 border border-royal/25 dark:border-blueprint/25 p-6 shadow-sm">
+        <h3 class="font-mono text-sm text-amber-600 dark:text-amber uppercase tracking-wider mb-3">GD&amp;T &amp; Engineering Drawings</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Blueprint reading, geometric dimensioning &amp; tolerancing symbols, tolerance stack-up awareness.
+        </p>
       </div>
-      <div class="tb-cell">
-        <span class="tb-label">LinkedIn</span>
-        <span class="tb-val"><a href="https://www.linkedin.com/in/mayank-hurpude-1a6a78220/" target="_blank" rel="noopener">linkedin.com/in/mayank-hurpude-1a6a78220</a></span>
+
+      <!-- Process & Standards -->
+      <div class="rounded-xl bg-white dark:bg-steel-800/75 border border-royal/25 dark:border-blueprint/25 p-6 shadow-sm md:col-span-2 lg:col-span-2">
+        <h3 class="font-mono text-sm text-amber-600 dark:text-amber uppercase tracking-wider mb-3">Process &amp; Quality Standards</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm mt-2">
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-steel-950/80 border border-royal/20 dark:border-blueprint/20 text-slate-800 dark:text-slate-200 font-medium text-center">5S &amp; Workplace Org.</div>
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-steel-950/80 border border-royal/20 dark:border-blueprint/20 text-slate-800 dark:text-slate-200 font-medium text-center">Process Flow</div>
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-steel-950/80 border border-royal/20 dark:border-blueprint/20 text-slate-800 dark:text-slate-200 font-medium text-center">Control Plan</div>
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-steel-950/80 border border-amber/40 text-amber-700 dark:text-amber font-semibold text-center">IATF 16949 Aware</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. CONTACT FOOTER (BLUEPRINT TITLE BLOCK)
+       ============================================================ -->
+  <footer id="contact" class="bg-slate-100 dark:bg-steel-950 border-t-2 border-royal/40 dark:border-blueprint/40 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-2 border-royal/40 dark:border-blueprint/40 rounded-xl overflow-hidden bg-white dark:bg-steel-900/95 shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-royal/25 dark:divide-blueprint/30">
+          <!-- Name -->
+          <div class="p-5">
+            <div class="font-mono text-[10px] text-royal dark:text-blueprint uppercase tracking-widest">ENGINEER / DESIGNER</div>
+            <div class="text-lg font-extrabold text-slate-900 dark:text-white mt-1">Mayank Hurpude</div>
+            <div class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1">Automobile &amp; CAD Eng.</div>
+          </div>
+
+          <!-- Location -->
+          <div class="p-5">
+            <div class="font-mono text-[10px] text-amber-600 dark:text-amber uppercase tracking-widest">LOCATION</div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Indore, Madhya Pradesh</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">India</div>
+          </div>
+
+          <!-- Phone -->
+          <div class="p-5">
+            <div class="font-mono text-[10px] text-royal dark:text-blueprint uppercase tracking-widest">PHONE</div>
+            <a href="tel:+919179190797" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-royal dark:hover:text-blueprint transition-colors block mt-1">
+              +91 9179190797
+            </a>
+          </div>
+
+          <!-- Email -->
+          <div class="p-5">
+            <div class="font-mono text-[10px] text-amber-600 dark:text-amber uppercase tracking-widest">EMAIL</div>
+            <a href="mailto:hurpudemayank@gmail.com" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-royal dark:hover:text-blueprint transition-colors block mt-1 break-all">
+              hurpudemayank@gmail.com
+            </a>
+            <button id="copyEmailBtn" type="button" class="mt-1.5 font-mono text-[11px] text-royal dark:text-amber hover:underline">
+              [Copy Email]
+            </button>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="p-5">
+            <div class="font-mono text-[10px] text-royal dark:text-blueprint uppercase tracking-widest">LINKEDIN</div>
+            <a href="https://www.linkedin.com/in/mayank-hurpude-1a6a78220/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 mt-1.5 px-3 py-1.5 rounded-lg bg-royal/10 dark:bg-blueprint/15 border border-royal/40 dark:border-blueprint/40 text-royal dark:text-blueprint hover:bg-royal hover:text-white dark:hover:bg-blueprint dark:hover:text-steel-950 font-semibold text-xs transition-all">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              Connect
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-steel-950/90 border-t border-royal/25 dark:border-blueprint/30 px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          <span>&copy; 2026 Mayank Hurpude. All rights reserved.</span>
+          <span>FILE: index.html &bull; GITHUB PAGES READY</span>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- LIGHTBOX MODAL -->
-  <div class="modal" id="previewModal">
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <h3 id="modalTitle">Project Preview</h3>
-      <div id="modalBody" style="margin-top:1rem;"></div>
+  <!-- ============================================================
+       LIGHTBOX / MODAL FOR JPG, PDF & VIDEO PREVIEW
+       ============================================================ -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-3xl rounded-2xl bg-white dark:bg-steel-900 border border-royal/40 dark:border-blueprint/50 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 bg-slate-100 dark:bg-steel-950 border-b border-royal/25 dark:border-blueprint/25">
+        <div>
+          <span id="modalBadge" class="px-2 py-0.5 rounded font-mono text-[11px] font-bold mr-2 bg-royal/15 dark:bg-blueprint/20 text-royal dark:text-blueprint">JPG</span>
+          <span id="modalTitle" class="text-slate-900 dark:text-white font-bold text-sm sm:text-base">Project Preview</span>
+        </div>
+        <button id="closeModalBtn" type="button" class="text-slate-500 hover:text-amber p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 text-slate-700 dark:text-slate-300"></div>
+      <div class="px-5 py-3 bg-slate-100 dark:bg-steel-950/70 border-t border-slate-200 dark:border-steel-800 flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 font-mono">
+        <span id="modalDesc" class="truncate pr-4">Description</span>
+        <button id="closeModalFooterBtn" type="button" class="px-4 py-1.5 rounded bg-slate-800 dark:bg-steel-800 hover:bg-amber hover:text-steel-950 text-white font-semibold transition-colors">
+          Close
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- ============================================================
+       JAVASCRIPT: THEME TOGGLE, CROSSHAIR, CONVEYOR & MODAL
+       ============================================================ -->
   <script>
-    // Dark / Light Theme Toggle
-    const html = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('mh-theme') || 'dark';
-    html.setAttribute('data-theme', savedTheme);
-    themeToggle.textContent = savedTheme === 'dark' ? '☀ Light' : '🌙 Dark';
+    // Dark / Light Theme Toggle with localStorage
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeLabel = document.getElementById('themeLabel');
 
-    themeToggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('mh-theme', next);
-      themeToggle.textContent = next === 'dark' ? '☀ Light' : '🌙 Dark';
+    function syncThemeLabel() {
+      themeLabel.textContent = htmlEl.classList.contains('dark') ? 'Light' : 'Dark';
+    }
+    syncThemeLabel();
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('mh-theme', isDark ? 'dark' : 'light');
+      syncThemeLabel();
     });
 
-    // Subtle Mouse Parallax on Hero Blueprint
-    const heroVisual = document.getElementById('heroVisual');
-    const robotArm = document.getElementById('robotArm');
-    heroVisual.addEventListener('mousemove', (e) => {
-      const rect = heroVisual.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-      robotArm.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    heroVisual.addEventListener('mouseleave', () => {
-      robotArm.style.transform = 'translate(0px, 0px)';
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Interactive Hero Crosshair & Gear Rotation
+    const crosshairX = document.getElementById('crosshairX');
+    const crosshairY = document.getElementById('crosshairY');
+    const coordText = document.getElementById('coordText');
+    const heroGear1 = document.getElementById('heroGear1');
+    const heroGear2 = document.getElementById('heroGear2');
+    const cardGearA = document.getElementById('cardGearA');
+    const cardGearB = document.getElementById('cardGearB');
+
+    window.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      if (crosshairX && crosshairY && coordText) {
+        crosshairX.style.top = y + 'px';
+        crosshairY.style.left = x + 'px';
+        coordText.textContent = `X: ${x.toFixed(0)} | Y: ${y.toFixed(0)}`;
+      }
+
+      const angle = (x + y) * 0.15;
+      if (heroGear1) heroGear1.style.transform = `rotate(${angle}deg)`;
+      if (heroGear2) heroGear2.style.transform = `rotate(${-angle * 1.2}deg)`;
+      if (cardGearA) cardGearA.setAttribute('transform', `translate(305, 110) rotate(${angle})`);
+      if (cardGearB) cardGearB.setAttribute('transform', `translate(330, 195) rotate(${-angle * 1.5})`);
     });
 
-    // Scroll-Driven Conveyor Belt (Right to Left)
+    // Scroll-Driven Conveyor Belt (Right -> Left)
     const portfolioSection = document.getElementById('portfolio');
     const conveyorTrack = document.getElementById('conveyorTrack');
 
-    window.addEventListener('scroll', () => {
+    function updateConveyorBelt() {
+      if (!portfolioSection || !conveyorTrack) return;
       const rect = portfolioSection.getBoundingClientRect();
-      const windowH = window.innerHeight;
-      if (rect.top < windowH && rect.bottom > 0) {
-        const progress = (windowH - rect.top) / (windowH + rect.height);
-        const maxShift = Math.max(0, conveyorTrack.scrollWidth - window.innerWidth + 80);
-        const shiftX = -progress * maxShift;
-        conveyorTrack.style.transform = `translateX(${shiftX}px)`;
-      }
-    });
+      const windowHeight = window.innerHeight;
+      const totalScrollable = windowHeight + rect.height;
+      const progress = Math.min(Math.max((windowHeight - rect.top) / totalScrollable, 0), 1);
+      const maxShift = Math.max(0, conveyorTrack.scrollWidth - window.innerWidth + 120);
+      conveyorTrack.style.transform = `translate3d(${-progress * maxShift}px, 0, 0)`;
+    }
 
-    // Modal Preview for JPG / PDF / Video
+    window.addEventListener('scroll', updateConveyorBelt, { passive: true });
+    window.addEventListener('resize', updateConveyorBelt);
+    window.addEventListener('load', updateConveyorBelt);
+
+    // Lightbox Modal Preview
     const modal = document.getElementById('previewModal');
+    const modalBadge = document.getElementById('modalBadge');
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
-    const modalClose = document.getElementById('modalClose');
+    const modalDesc = document.getElementById('modalDesc');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
 
-    document.querySelectorAll('.card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const type = card.dataset.type;
-        const src = card.dataset.src;
-        modalTitle.textContent = card.dataset.title;
-        modalBody.innerHTML = '';
+    function openModal(card) {
+      const type = card.dataset.type || 'jpg';
+      const title = card.dataset.title || 'CAD Work';
+      const desc = card.dataset.desc || '';
+      const src = card.dataset.src || '';
 
+      modalBadge.textContent = type.toUpperCase();
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+
+      if (src) {
         if (type === 'jpg') {
-          modalBody.innerHTML = `<img src="${src}" alt="${card.dataset.title}" class="modal-preview" onerror="this.outerHTML='<p style=&quot;color:#94a3b8;padding:2rem;&quot;>Upload <code>${src}</code> to your GitHub repo to display this image.</p>'" />`;
+          modalBody.innerHTML = `<img src="${src}" alt="${title}" class="w-full max-h-[60vh] object-contain rounded-lg border border-blueprint/30" />`;
         } else if (type === 'pdf') {
-          modalBody.innerHTML = `<iframe src="${src}" class="modal-preview" style="height:60vh;background:#fff;"></iframe><p style="margin-top:0.75rem;"><a href="${src}" target="_blank" class="btn btn-primary">Open PDF</a></p>`;
+          modalBody.innerHTML = `<iframe src="${src}" class="w-full h-[60vh] rounded-lg border border-blueprint/30 bg-white"></iframe>`;
         } else if (type === 'video') {
-          modalBody.innerHTML = `<video src="${src}" controls class="modal-preview"></video>`;
+          modalBody.innerHTML = `<video src="${src}" controls autoplay class="w-full max-h-[60vh] rounded-lg border border-blueprint/30 bg-black"></video>`;
         }
-        modal.classList.add('active');
-      });
+      } else {
+        modalBody.innerHTML = `
+          <div class="rounded-xl border border-dashed border-royal/40 dark:border-blueprint/40 bg-slate-50 dark:bg-steel-950/70 p-8 text-center space-y-3">
+            <div class="font-mono text-amber-600 dark:text-amber text-sm uppercase">[ ${type.toUpperCase()} Placeholder ]</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">${desc}</p>
+            <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
+              Upload your file to GitHub and set <code class="text-royal dark:text-blueprint">data-src="assets/your-file.${type === 'video' ? 'mp4' : type}"</code> on this card in <code class="text-amber-600 dark:text-amber">index.html</code>.
+            </p>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalBody.innerHTML = '';
+    }
+
+    document.querySelectorAll('.portfolio-card').forEach((card) => {
+      card.addEventListener('click', () => openModal(card));
     });
 
-    modalClose.addEventListener('click', () => modal.classList.remove('active'));
+    closeModalBtn.addEventListener('click', closeModal);
+    closeModalFooterBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('active');
+      if (e.target === modal) closeModal();
+    });
+
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'hurpudemayank@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      copyEmailBtn.textContent = '[Copied!]';
+      setTimeout(() => { copyEmailBtn.textContent = '[Copy Email]'; }, 2000);
     });
   </script>
 </body>
