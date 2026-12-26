@@ -125,32 +125,57 @@
       height: 8px;
     }
 
-    /* Split Left/Right Assembled + Exploded Pop-Out on Hover */
-    .cad-split-stage {
+    /* ============================================================
+       PORTFOLIO SINGLE-IMAGE DEFAULT -> 2-IMAGE POP-OUT ON HOVER
+       ============================================================ */
+    .cad-pop-stage {
       position: relative;
       height: 11.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.4rem;
-      padding: 0.4rem;
       overflow: visible;
     }
 
-    .cad-view-frame {
+    .cad-single-frame {
       position: relative;
-      height: 100%;
-      border-radius: 0.5rem;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      background: #071120;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    .cad-view-frame img {
       width: 100%;
       height: 100%;
+      border-radius: 0.75rem 0.75rem 0 0;
+      overflow: hidden;
+      background: #071120;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .cad-pop-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 72%;
+      height: 78%;
       object-fit: cover;
-      display: block;
+      border-radius: 0.5rem;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: #0a192f;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        border-color 0.3s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .cad-pop-assembled {
+      opacity: 1;
+      z-index: 20;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .cad-pop-exploded {
+      opacity: 0;
+      z-index: 19;
+      border-color: rgba(245, 158, 11, 0.55);
+      transform: translate(-50%, -50%) scale(0.85);
     }
 
     .cad-view-fallback {
@@ -159,11 +184,6 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
-    }
-
-    .cad-view-frame img {
-      position: relative;
       z-index: 1;
     }
 
@@ -173,22 +193,25 @@
     }
 
     .portfolio-card:hover {
-      z-index: 30;
+      z-index: 40;
       transform: translateY(-6px);
     }
 
-    .portfolio-card:hover .cad-assembled-frame {
-      transform: translate(-8px, -10px) scale(1.16);
+    /* On hover: Assembled pops out LEFT (~50% larger), Exploded pops out RIGHT (~50% larger) */
+    .portfolio-card:hover .cad-pop-assembled {
+      opacity: 1;
+      z-index: 35;
       border-color: #38bdf8;
-      box-shadow: 0 18px 34px rgba(2, 132, 199, 0.35);
-      z-index: 10;
+      box-shadow: 0 22px 44px rgba(2, 132, 199, 0.45);
+      transform: translate(-106%, -56%) scale(1.5);
     }
 
-    .portfolio-card:hover .cad-exploded-frame {
-      transform: translate(8px, -10px) scale(1.16);
+    .portfolio-card:hover .cad-pop-exploded {
+      opacity: 1;
+      z-index: 35;
       border-color: #f59e0b;
-      box-shadow: 0 18px 34px rgba(245, 158, 11, 0.35);
-      z-index: 10;
+      box-shadow: 0 22px 44px rgba(245, 158, 11, 0.45);
+      transform: translate(6%, -56%) scale(1.5);
     }
 
     @keyframes spinSlow {
@@ -423,7 +446,7 @@
   </section>
 
   <!-- ============================================================
-       3. PORTFOLIO SECTION (CONVEYOR BELT + POP-OUT LEFT/RIGHT JPG VIEWS)
+       3. PORTFOLIO SECTION (1 ASSEMBLED IMAGE DEFAULT -> 2 POP-OUT ON HOVER)
        ============================================================ -->
   <section id="portfolio" class="relative py-20 overflow-visible border-y border-royal/20 dark:border-blueprint/20 bg-slate-100/70 dark:bg-steel-950/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
@@ -433,7 +456,7 @@
           <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Portfolio</h2>
         </div>
         <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md font-mono">
-          Hover any card to pop out assembled (left) and exploded (right) views. Scroll vertically or swipe horizontally on touch screens.
+          Assembled view shown by default. Hover any card to pop out assembled (left) and exploded (right) views at ~50% larger size.
         </p>
       </div>
     </div>
@@ -453,26 +476,21 @@
 
           <!-- CARD 1: Fuel Injector -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber shadow-xl">
-            <div class="cad-split-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
-              <div class="cad-view-frame cad-assembled-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-blueprint">
-                  <rect x="20" y="42" width="80" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+            <div class="cad-pop-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
+              <div class="cad-single-frame">
+                <svg viewBox="0 0 200 120" class="cad-view-fallback text-blueprint p-4">
+                  <rect x="44" y="42" width="112" height="36" rx="6" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
                 </svg>
                 <img
                   src="assets/images/fuel%20injector%20assembled%20view.jpg"
                   alt="Fuel Injector Assembled View"
+                  class="cad-pop-img cad-pop-assembled"
                   onerror="this.remove()"
                 />
-              </div>
-              <div class="cad-view-frame cad-exploded-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-amber">
-                  <rect x="16" y="26" width="88" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <rect x="28" y="54" width="64" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <rect x="42" y="78" width="36" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                </svg>
                 <img
                   src="assets/images/fuel%20injector%20exploded%20view.jpg"
                   alt="Fuel Injector Exploded View"
+                  class="cad-pop-img cad-pop-exploded"
                   onerror="this.remove()"
                 />
               </div>
@@ -485,25 +503,21 @@
 
           <!-- CARD 2: Tail Stock -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber shadow-xl">
-            <div class="cad-split-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
-              <div class="cad-view-frame cad-assembled-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-amber">
-                  <path d="M20 96 L36 30 L84 30 L104 64 L104 96 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <div class="cad-pop-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
+              <div class="cad-single-frame">
+                <svg viewBox="0 0 200 120" class="cad-view-fallback text-amber p-4">
+                  <path d="M44 92 L58 34 L126 34 L152 60 L152 92 Z" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
                 </svg>
                 <img
                   src="assets/images/tail%20stock%20assembled.jpg"
                   alt="Tail Stock Assembled View"
+                  class="cad-pop-img cad-pop-assembled"
                   onerror="this.remove()"
                 />
-              </div>
-              <div class="cad-view-frame cad-exploded-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-blueprint">
-                  <rect x="18" y="24" width="84" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <rect x="28" y="56" width="64" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                </svg>
                 <img
                   src="assets/images/tail%20stock%20exploded.jpg"
                   alt="Tail Stock Exploded View"
+                  class="cad-pop-img cad-pop-exploded"
                   onerror="this.remove()"
                 />
               </div>
@@ -516,25 +530,21 @@
 
           <!-- CARD 3: Drill Jig -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber shadow-xl">
-            <div class="cad-split-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
-              <div class="cad-view-frame cad-assembled-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-blueprint">
-                  <rect x="22" y="30" width="76" height="60" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <div class="cad-pop-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
+              <div class="cad-single-frame">
+                <svg viewBox="0 0 200 120" class="cad-view-fallback text-blueprint p-4">
+                  <rect x="46" y="34" width="108" height="56" rx="4" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
                 </svg>
                 <img
                   src="assets/images/drill%20jig%20assembled.jpg"
                   alt="Drill Jig Assembled View"
+                  class="cad-pop-img cad-pop-assembled"
                   onerror="this.remove()"
                 />
-              </div>
-              <div class="cad-view-frame cad-exploded-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-amber">
-                  <circle cx="42" cy="40" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="78" cy="78" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
-                </svg>
                 <img
                   src="assets/images/drill%20jig%20exploded.jpg"
                   alt="Drill Jig Exploded View"
+                  class="cad-pop-img cad-pop-exploded"
                   onerror="this.remove()"
                 />
               </div>
@@ -547,25 +557,21 @@
 
           <!-- CARD 4: Gland Stuff Box Coupling -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber shadow-xl">
-            <div class="cad-split-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
-              <div class="cad-view-frame cad-assembled-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-amber">
-                  <rect x="16" y="46" width="88" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            <div class="cad-pop-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
+              <div class="cad-single-frame">
+                <svg viewBox="0 0 200 120" class="cad-view-fallback text-amber p-4">
+                  <rect x="34" y="48" width="132" height="24" rx="3" fill="#0d1f3a" stroke="#38bdf8" stroke-width="2"/>
                 </svg>
                 <img
                   src="assets/images/gland%20stuff%20box%20coupling%20assembled.jpg"
                   alt="Gland Stuff Box Coupling Assembled View"
+                  class="cad-pop-img cad-pop-assembled"
                   onerror="this.remove()"
                 />
-              </div>
-              <div class="cad-view-frame cad-exploded-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-blueprint">
-                  <rect x="20" y="28" width="80" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <rect x="20" y="76" width="80" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-                </svg>
                 <img
                   src="assets/images/gland%20stuff%20box%20coupling%20exploded.jpg"
                   alt="Gland Stuff Box Coupling Exploded View"
+                  class="cad-pop-img cad-pop-exploded"
                   onerror="this.remove()"
                 />
               </div>
@@ -578,26 +584,21 @@
 
           <!-- CARD 5: Two Strock Engine -->
           <div class="portfolio-card group w-72 sm:w-80 shrink-0 rounded-xl bg-white dark:bg-steel-800/95 border border-royal/30 dark:border-blueprint/40 hover:border-amber shadow-xl">
-            <div class="cad-split-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
-              <div class="cad-view-frame cad-assembled-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-blueprint">
-                  <rect x="30" y="22" width="60" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="60" cy="86" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+            <div class="cad-pop-stage bg-slate-900 dark:bg-steel-950 border-b border-royal/20 dark:border-blueprint/20 rounded-t-xl">
+              <div class="cad-single-frame">
+                <svg viewBox="0 0 200 120" class="cad-view-fallback text-blueprint p-4">
+                  <rect x="64" y="24" width="72" height="44" rx="4" fill="#0d1f3a" stroke="currentColor" stroke-width="2"/>
                 </svg>
                 <img
                   src="assets/images/two%20strock%20engine%20assembled.jpg"
                   alt="Two Strock Engine Assembled View"
+                  class="cad-pop-img cad-pop-assembled"
                   onerror="this.remove()"
                 />
-              </div>
-              <div class="cad-view-frame cad-exploded-frame">
-                <svg viewBox="0 0 120 120" class="cad-view-fallback text-amber">
-                  <rect x="34" y="18" width="52" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="60" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
-                </svg>
                 <img
                   src="assets/images/two%20strock%20engine%20exploded.jpg"
                   alt="Two Strock Engine Exploded View"
+                  class="cad-pop-img cad-pop-exploded"
                   onerror="this.remove()"
                 />
               </div>
